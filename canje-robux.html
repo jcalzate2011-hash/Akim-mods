@@ -3,136 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sensi Tx - Códigos Gratis</title>
+<title>Sensi Tx - Códigos</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-  body{background:#0b0b10;color:#fff}
-  /* HEADER */
-  header{background:#12121c;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-  .logo{font-size:22px;font-weight:900;letter-spacing:1px}
-  .logo span{color:#ff2d55}
-  .badge{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-  /* HERO */
-  .hero{padding:28px 18px;text-align:center;background:linear-gradient(180deg,#1a1a2e,#0b0b10)}
-  .hero h1{font-size:28px;line-height:1.2}
-  .hero h1 span{color:#ff2d55}
-  .hero p{color:#b5b5c0;margin-top:10px;font-size:14px;line-height:1.5}
-  /* CARD CODIGO */
-  .card{background:#1a1a26;border:1px solid #2a2a3a;border-radius:18px;padding:22px;margin:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .card h2{font-size:19px;margin-bottom:8px}
-  .card p{color:#b5b5c0;font-size:13px;line-height:1.5}
-  .code-box{background:#0b0b10;border:2px dashed #555;padding:20px;border-radius:12px;margin:18px 0;font-size:21px;font-weight:900;letter-spacing:1px;min-height:62px;display:flex;align-items:center;justify-content:center;text-align:center}
-  button{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px}
-  .btn-revelar{background:#00c853;color:#fff}
-  .btn-copiar{background:#33334a;color:#fff;display:none}
-  .btn-oficial{display:block;background:#ff2d55;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-size:16px;font-weight:900;margin-top:8px;text-align:center}
-  .aviso{font-size:12px;color:#888;margin-top:12px;text-align:center}
-  /* ANUNCIOS */
-  .section{padding:5px 18px 18px}
-  .section h3{font-size:18px;margin:14px 0 10px}
-  .anuncio{background:#1a1a26;border-left:4px solid #ff2d55;padding:14px;border-radius:12px;margin-bottom:12px}
-  .anuncio b{font-size:14px}
-  .anuncio p{color:#b5b5c0;font-size:13px;margin-top:5px;line-height:1.5}
-  .anuncio .fecha{font-size:11px;color:#777;margin-top:6px}
-  /* TIENDITA */
-  .tienda{background:#1a1a26;border-radius:18px;padding:20px;margin:0 18px 18px;text-align:center;border:1px solid #2a2a3a}
-  .tienda h3{font-size:19px}
-  .tienda p{color:#b5b5c0;font-size:13px;margin:8px 0 14px;line-height:1.5}
-  .btn-tienda{background:#2a2a3a;color:#fff;border:1px solid #444}
-  footer{text-align:center;padding:20px;color:#777;font-size:12px;line-height:1.6;padding-bottom:30px}
-  footer a{color:#fff;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0b10;color:#fff}
+header{background:#12121c;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px}
+.cubo{width:22px;height:22px;background:#ff2d55;transform:rotate(12deg);border-radius:4px;box-shadow:3px 3px 0 #fff}
+.logo span{color:#ff2d55}
+.btn-perfil{background:#2a2a3a;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{padding:24px 18px;text-align:center}
+.hero h1{font-size:26px;line-height:1.2}.hero h1 span{color:#ff2d55}
+.hero p{color:#b5b5c0;margin-top:8px;font-size:14px;line-height:1.5}
+.card{background:#1a1a26;border:1px solid #2a2a3a;border-radius:18px;padding:20px;margin:0 18px 18px}
+.card h2{font-size:18px}.card p{color:#b5b5c0;font-size:13px;line-height:1.5;margin-top:6px}
+.code-box{background:#0b0b10;border:2px dashed #555;padding:18px;border-radius:12px;margin:16px 0;font-size:20px;font-weight:900;text-align:center;min-height:58px;display:flex;align-items:center;justify-content:center}
+button{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn-desbloquear{background:#00c853;color:#fff}
+.btn-copiar{background:#33334a;color:#fff;display:none}
+.btn-oficial{display:block;background:#ff2d55;color:#fff;text-decoration:none;padding:13px;border-radius:12px;text-align:center;font-weight:900;margin-top:8px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#0b0b10;color:#fff;font-size:15px;margin-top:10px}
+.aviso{font-size:12px;color:#888;margin-top:10px;text-align:center}
+.section{padding:0 18px 18px}.section h3{margin:12px 0 10px}
+.anuncio{background:#1a1a26;border-left:4px solid #ff2d55;padding:13px;border-radius:12px;margin-bottom:10px}
+.anuncio p{color:#b5b5c0;font-size:13px;margin-top:4px;line-height:1.5}.fecha{font-size:11px;color:#777;margin-top:5px}
+.tienda{background:#1a1a26;border-radius:18px;padding:18px;margin:0 18px 18px;text-align:center;border:1px solid #2a2a3a}
+.tienda p{color:#b5b5c0;font-size:13px;margin:8px 0 12px}
+/* LOGIN */
+#login{position:fixed;inset:0;background:#0b0b10;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:#1a1a26;border-radius:18px;padding:24px;width:100%;max-width:380px;text-align:center}
+.login-card h2{font-size:22px}.login-card p{color:#b5b5c0;font-size:13px;margin-top:8px;line-height:1.5}
+/* ADMIN */
+#adminPanel{position:fixed;right:12px;bottom:90px;width:300px;max-width:calc(100vw - 24px);background:#1a1a26;border:1px solid #444;border-radius:16px;padding:16px;z-index:90;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#adminPanel h3{font-size:17px;margin-bottom:8px}
+#listaUsuarios{font-size:13px;line-height:1.6;max-height:180px;overflow:auto}
+#btnFlotante{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#ff2d55;color:#fff;font-size:22px;display:none;align-items:center;justify-content:center;z-index:95;box-shadow:0 5px 20px rgba(0,0,0,.5);cursor:pointer}
+footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
 
+<!-- LOGIN / CREAR CUENTA - SOLO NOMBRE, SIN CONTRASEÑA -->
+<div id="login">
+  <div class="login-card">
+    <div style="font-size:40px">🧊</div>
+    <h2>SENSI <span style="color:#ff2d55">TX</span></h2>
+    <p>Crea tu perfil con solo tu nombre. Sin correo, sin contraseña. Tu nombre queda guardado solo en tu celular.</p>
+    <input id="nombreInput" placeholder="Escribe tu nombre / apodo">
+    <button style="background:#ff2d55;color:#fff" onclick="crearCuenta()">CREAR CUENTA</button>
+    <button style="background:#2a2a3a;color:#fff" onclick="entrarSinCuenta()">ENTRAR SIN CUENTA</button>
+    <p style="font-size:11px">Al crear tu cuenta aceptas que solo guardamos tu apodo y la hora en tu propio dispositivo.</p>
+  </div>
+</div>
+
 <header>
-  <div class="logo">SENSI <span>TX</span></div>
-  <div class="badge">● EN VIVO</div>
+  <div class="logo"><div class="cubo"></div>SENSI <span>TX</span></div>
+  <button class="btn-perfil" onclick="verPerfil()">👤 <span id="nombrePerfil">PERFIL</span></button>
 </header>
 
 <div class="hero">
   <h1>Códigos Gratis<br><span>Para la Comunidad</span></h1>
-  <p>Copia tu código y canjéalo SOLO en la página oficial de Roblox. Nosotros nunca pedimos tu contraseña.</p>
+  <p>Copia tu código y canjéalo SOLO en la página oficial de Roblox. Nunca pedimos tu contraseña de Roblox.</p>
 </div>
 
-<!-- CODIGO -->
 <div class="card">
   <h2>🎁 Tu Código de Hoy</h2>
-  <p>1. Dale a Revelar Código<br>2. Cópialo<br>3. Dale a Página Oficial de Canje y pégalo ahí.</p>
+  <p>1. Dale a Desbloquear Código<br>2. Cópialo<br>3. Dale a Página Oficial de Canje y pégalo ahí.</p>
   <div class="code-box" id="codigo">•••• - •••• - ••••</div>
-  <button class="btn-revelar" id="btnRevelar" onclick="revelar()">REVELAR CÓDIGO</button>
+  <button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button>
   <button class="btn-copiar" id="btnCopiar" onclick="copiar()">📋 COPIAR CÓDIGO</button>
   <a class="btn-oficial" href="https://www.roblox.com/redeem" target="_blank">PÁGINA OFICIAL DE CANJE ↗</a>
-  <p class="aviso">Si dice SIN STOCK es porque ya se acabaron. Volvemos a subir más pronto.</p>
+  <p class="aviso">Si dice SIN STOCK es porque ya se acabaron.</p>
 </div>
 
-<!-- ANUNCIOS -->
+<div class="card">
+  <h2>🔑 Canjear Código Admin</h2>
+  <p>Si tienes el código de admin, escríbelo aquí para abrir el Admin Panel.</p>
+  <input id="codigoAdmin" placeholder="Escribe el código admin">
+  <button style="background:#33334a;color:#fff" onclick="abrirAdmin()">ABRIR ADMIN PANEL</button>
+  <p id="msgAdmin" style="display:none;color:#ffcc00;font-size:13px;margin-top:8px"></p>
+</div>
+
 <div class="section">
   <h3>📢 Anuncios del Juego</h3>
-
-  <div class="anuncio">
-    <b>🔥 NUEVOS CÓDIGOS CADA SEMANA</b>
-    <p>Estamos subiendo códigos nuevos cada semana. Activa las notificaciones para no quedarte sin el tuyo.</p>
-    <div class="fecha">Hoy • Sensi Tx</div>
-  </div>
-
-  <div class="anuncio">
-    <b>🎮 TORNEO DE LA COMUNIDAD</b>
-    <p>Pronto abrimos torneo con premios para los mejores. Estate atento a los anuncios de aquí.</p>
-    <div class="fecha">Próximamente • Sensi Tx</div>
-  </div>
-
-  <div class="anuncio">
-    <b>⚠️ CANJEA SOLO EN LA PÁGINA OFICIAL</b>
-    <p>Nunca pongas tu contraseña en ninguna página. El canje real solo se hace en roblox.com/redeem</p>
-    <div class="fecha">Importante • Sensi Tx</div>
-  </div>
+  <div class="anuncio"><b>🔥 NUEVOS CÓDIGOS CADA SEMANA</b><p>Estamos subiendo códigos nuevos cada semana.</p><div class="fecha">Hoy • Sensi Tx</div></div>
+  <div class="anuncio"><b>🎮 TORNEO DE LA COMUNIDAD</b><p>Pronto abrimos torneo con premios.</p><div class="fecha">Próximamente • Sensi Tx</div></div>
+  <div class="anuncio"><b>⚠️ CANJEA SOLO EN LA PÁGINA OFICIAL</b><p>Nunca pongas tu contraseña de Roblox en ninguna página.</p><div class="fecha">Importante • Sensi Tx</div></div>
 </div>
 
-<!-- TIENDITA - TODAVIA NO FUNCIONA -->
 <div class="tienda">
   <h3>🛒 Tiendita Sensi Tx</h3>
-  <p>Próximamente: skins, pases y más cosas de la comunidad. Por ahora estamos preparándola.</p>
-  <button class="btn-tienda" onclick="proximamente()">ENTRAR A LA TIENDITA</button>
-  <p id="msgTienda" style="display:none;color:#ffcc00;margin-top:10px;font-size:13px;">⏳ La tiendita aún no está disponible. ¡Vuelve pronto!</p>
+  <p>Próximamente: skins, pases y más. Por ahora la estamos preparando.</p>
+  <button style="background:#2a2a3a;color:#fff" onclick="document.getElementById('msgTienda').style.display='block'">ENTRAR A LA TIENDITA</button>
+  <p id="msgTienda" style="display:none;color:#ffcc00;margin-top:10px;font-size:13px">⏳ La tiendita aún no está disponible. ¡Vuelve pronto!</p>
 </div>
 
-<footer>
-  Sensi Tx © 2026<br>
-  Esta página no es oficial de Roblox. Roblox es marca de Roblox Corporation.<br>
-  <a href="https://www.roblox.com/redeem" target="_blank">Ir a Roblox.com</a>
-</footer>
+<footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <h3>⚙️ Admin Panel</h3>
+  <p style="color:#b5b5c0;font-size:12px">Perfiles creados en este celular:</p>
+  <div id="listaUsuarios"></div>
+  <button style="background:#ff2d55;color:#fff" onclick="cerrarAdmin()">CERRAR PANEL</button>
+</div>
+
+<div id="btnFlotante" onclick="abrirAdminFlotante()">⚙️</div>
 
 <script>
-  // 👇 AQUÍ PONES TU CÓDIGO REAL QUE TÚ COMPRASTE. SOLO 1 POR VEZ PARA QUE NO TE LO ROBEN.
-  let misCodigos = [
-    "PON-TU-CODIGO-AQUI"
-  ];
+  let misCodigos = ["PON-TU-CODIGO-AQUI"];
+  let indice = 0; let codigoActual = "";
 
-  let indice = 0;
-  let codigoActual = "";
+  // Al cargar, si ya hay perfil, no pide login
+  let perfilGuardado = localStorage.getItem("sensi_perfil");
+  if(perfilGuardado){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("nombrePerfil").innerText = perfilGuardado;
+  }
 
+  function crearCuenta(){
+    let nombre = document.getElementById("nombreInput").value.trim();
+    if(!nombre){ alert("Escribe tu nombre"); return; }
+    let hora = new Date().toLocaleString();
+    localStorage.setItem("sensi_perfil", nombre);
+    let lista = JSON.parse(localStorage.getItem("sensi_usuarios") || "[]");
+    lista.push({nombre: nombre, hora: hora});
+    localStorage.setItem("sensi_usuarios", JSON.stringify(lista));
+    document.getElementById("login").style.display = "none";
+    document.getElementById("nombrePerfil").innerText = nombre;
+  }
+  function entrarSinCuenta(){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("nombrePerfil").innerText = "INVITADO";
+  }
+  function verPerfil(){
+    let n = localStorage.getItem("sensi_perfil") || "Invitado";
+    alert("Tu perfil: " + n);
+  }
   function revelar(){
-    if(indice >= misCodigos.length){
-      document.getElementById("codigo").innerText = "SIN STOCK - VUELVE LUEGO";
-      return;
-    }
+    if(indice >= misCodigos.length){ document.getElementById("codigo").innerText = "SIN STOCK - VUELVE LUEGO"; return; }
     codigoActual = misCodigos[indice];
     document.getElementById("codigo").innerText = codigoActual;
     document.getElementById("btnRevelar").style.display = "none";
     document.getElementById("btnCopiar").style.display = "block";
     indice++;
   }
-
   function copiar(){
     navigator.clipboard.writeText(codigoActual);
     document.getElementById("btnCopiar").innerText = "✅ ¡COPIADO!";
   }
-
-  function proximamente(){
-    document.getElementById("msgTienda").style.display = "block";
+  function abrirAdmin(){
+    let c = document.getElementById("codigoAdmin").value.trim();
+    if(c === "1234"){
+      mostrarAdmin();
+    } else {
+      document.getElementById("msgAdmin").style.display = "block";
+      document.getElementById("msgAdmin").innerText = "❌ Código incorrecto";
+    }
+  }
+  function mostrarAdmin(){
+    let lista = JSON.parse(localStorage.getItem("sensi_usuarios") || "[]");
+    let html = "";
+    if(lista.length === 0) html = "No hay perfiles en este celular todavía.";
+    else lista.forEach(u => { html += "👤 " + u.nombre + "<br><small style='color:#888'>Inició: " + u.hora + "</small><br><br>"; });
+    document.getElementById("listaUsuarios").innerHTML = html;
+    document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("btnFlotante").style.display = "none";
+  }
+  function cerrarAdmin(){
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("btnFlotante").style.display = "flex";
+  }
+  function abrirAdminFlotante(){
+    mostrarAdmin();
   }
 </script>
-
 </body>
 </html>
