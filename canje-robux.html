@@ -8,14 +8,14 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
 body{background:#0b0b10;color:#fff}
 header{background:#12121c;padding:14px 16px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #222}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px}
 .cubo{width:24px;height:24px;background:linear-gradient(135deg,#ff2d55,#ff6b6b);transform:rotate(10deg);border-radius:6px;box-shadow:2px 3px 0 #fff}
 .logo span{color:#ff2d55}
 .hero{padding:26px 18px 18px;text-align:center}
 .hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ff2d55}
 .hero p{color:#b5b5c0;margin-top:10px;font-size:14px;line-height:1.5}
 .card{background:linear-gradient(180deg,#1e1e2e,#17171f);border:1px solid #2e2e40;border-radius:20px;padding:20px;margin:0 16px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card h2{font-size:19px}.card p{color:#b5b5c0;font-size:13px;line-height:1.5;margin-top:6px}
+.card h2{font-size:19px}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3a4d;background:#0d0d14;color:#fff;font-size:16px;margin-top:12px;text-transform:uppercase;outline:none}
 input:focus{border-color:#ff2d55;box-shadow:0 0 0 2px rgba(255,45,85,.3)}
 button{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px;transition:.15s}
@@ -24,7 +24,7 @@ button:active{transform:scale(.97)}
 .btn-desbloquear{background:linear-gradient(180deg,#00d084,#00a65c);color:#fff;box-shadow:0 4px 0 #006e3d,0 8px 18px rgba(0,200,100,.3)}
 .btn-copiar{background:#2f2f44;color:#fff;border:1px solid #4a4a60;box-shadow:0 3px 0 #1c1c28;display:none}
 .btn-oficial{display:none;background:linear-gradient(180deg,#ff2d55,#e01e44);color:#fff;text-decoration:none;padding:14px;border-radius:12px;text-align:center;font-weight:800;margin-top:10px;box-shadow:0 4px 0 #8a0f24}
-.code-box{background:#0b0b10;border:2px dashed #5a5a6d;padding:18px;border-radius:12px;margin:14px 0;font-size:19px;font-weight:900;text-align:center;min-height:58px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.code-box{background:#0b0b10;border:2px dashed #5a5a6d;padding:18px;border-radius:12px;margin:14px 0;font-size:19px;font-weight:900;text-align:center;min-height:58px;display:flex;align-items:center;justify-content:center;word-break:break-all}
 #menuCodigo{display:none}
 #msg{font-size:13px;margin-top:10px;text-align:center;display:none;font-weight:700}
 #msg.ok{color:#00d084}#msg.err{color:#ff4d6a}
@@ -33,9 +33,6 @@ button:active{transform:scale(.97)}
 .anuncio p{color:#b5b5c0;font-size:13px;margin-top:4px;line-height:1.5}.fecha{font-size:11px;color:#777;margin-top:5px}
 .tienda{background:#1a1a26;border-radius:20px;padding:18px;margin:0 16px 16px;text-align:center;border:1px solid #2a2a3a}
 .tienda p{color:#b5b5c0;font-size:13px;margin:8px 0 12px}
-#adminPanel{position:fixed;right:12px;bottom:90px;width:300px;max-width:calc(100vw - 24px);background:#1c1c28;border:1px solid #444;border-radius:16px;padding:16px;z-index:90;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#listaUsuarios{font-size:13px;line-height:1.6;max-height:180px;overflow:auto;margin:8px 0}
-#btnFlotante{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#ff2d55,#d81b3a);color:#fff;font-size:22px;display:none;align-items:center;justify-content:center;z-index:95;box-shadow:0 6px 20px rgba(255,45,85,.5);cursor:pointer;border:2px solid #fff}
 footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 </style>
 </head>
@@ -45,37 +42,26 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 
 <div class="hero">
   <h1>Códigos Gratis<br><span>Para la Comunidad</span></h1>
-  <p>Escribe el código de esta semana para desbloquear tu premio. Canjea solo en la página oficial de Roblox.</p>
+  <p>Escribe el código de esta semana para desbloquear tu premio.</p>
 </div>
 
 <div class="card">
   <h2>🔑 Canjear Código</h2>
-  <p>Escribe el código de esta semana. Ejemplo esta semana: <b style="color:#fff">TxV1</b></p>
   <input id="inputCodigo" placeholder="ESCRIBE TU CÓDIGO">
   <button class="btn-canjear" onclick="canjear()">CANJEAR</button>
   <p id="msg"></p>
 
-  <!-- ESTO SOLO APARECE CUANDO CANJEAN UN CÓDIGO VÁLIDO -->
   <div id="menuCodigo">
     <div class="code-box" id="codigo">•••• - ••••</div>
     <button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button>
     <button class="btn-copiar" id="btnCopiar" onclick="copiar()">📋 COPIAR CÓDIGO</button>
     <a class="btn-oficial" id="btnOficial" href="https://www.roblox.com/redeem" target="_blank">PÁGINA OFICIAL DE CANJE ↗</a>
-    <p style="text-align:center;font-size:12px;color:#888;margin-top:10px">Si dice SIN STOCK es porque ya se acabaron.</p>
   </div>
-</div>
-
-<div class="card">
-  <h2>⚙️ Admin</h2>
-  <p>Si eres admin, escribe tu código admin para abrir el panel.</p>
-  <input id="codigoAdmin" placeholder="CÓDIGO ADMIN">
-  <button style="background:#2f2f44;color:#fff;border:1px solid #4a4a60;box-shadow:0 3px 0 #1c1c28" onclick="abrirAdmin()">ABRIR ADMIN PANEL</button>
-  <p id="msgAdmin" style="display:none;color:#ffcc00;font-size:13px;margin-top:8px"></p>
 </div>
 
 <div class="section">
   <h3>📢 Anuncios del Juego</h3>
-  <div class="anuncio"><b>🔥 CÓDIGO DE ESTA SEMANA: TxV1</b><p>Cánjealo arriba para desbloquear tu premio.</p><div class="fecha">Hoy • Sensi Tx</div></div>
+  <div class="anuncio"><b>🔥 NUEVO CÓDIGO CADA SEMANA</b><p>Estamos subiendo códigos nuevos cada semana. Pendiente a la comunidad.</p><div class="fecha">Hoy • Sensi Tx</div></div>
   <div class="anuncio"><b>🎮 TORNEO DE LA COMUNIDAD</b><p>Pronto abrimos torneo con premios.</p><div class="fecha">Próximamente • Sensi Tx</div></div>
   <div class="anuncio"><b>⚠️ CANJEA SOLO EN LA PÁGINA OFICIAL</b><p>Nunca pongas tu contraseña de Roblox en ninguna página.</p><div class="fecha">Importante • Sensi Tx</div></div>
 </div>
@@ -89,18 +75,9 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 
 <footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
 
-<div id="adminPanel">
-  <h3>⚙️ Admin Panel</h3>
-  <p style="color:#b5b5c0;font-size:12px">Códigos usados en este celular:</p>
-  <div id="listaUsuarios"></div>
-  <button style="background:#ff2d55;color:#fff" onclick="cerrarAdmin()">CERRAR PANEL</button>
-</div>
-<div id="btnFlotante" onclick="abrirAdminFlotante()">⚙️</div>
-
 <script>
-  // 👇 AQUÍ CAMBIAS EL CÓDIGO CADA SEMANA. Ahora es TxV1, la otra semana lo cambias por TxV2, etc.
   const CODIGOS_VALIDOS = ["TxV1"];
-  const PREMIO_POR_CODIGO = { "TxV1": "TXV1-PREMIO-2026" };
+  const PREMIO_POR_CODIGO = { "TxV1": "AYVP5-JA89U-N7FTY" };
 
   let codigoActual = "";
   let codigoCanjeado = "";
@@ -108,32 +85,24 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
   function mostrarMsg(texto, esOk){
     let m = document.getElementById("msg");
     m.style.display = "block"; m.innerText = texto;
-    m.className = esOk ? "ok" : "err"; m.id = "msg"; m.classList.add(esOk?"ok":"err");
+    m.className = esOk ? "ok" : "err";
   }
 
   function canjear(){
     let code = document.getElementById("inputCodigo").value.trim();
     if(!code){ mostrarMsg("Escribe un código primero", false); return; }
     let codeUpper = code.toUpperCase();
-    // Buscar si existe (sin importar mayúsculas)
     let encontrado = CODIGOS_VALIDOS.find(c => c.toUpperCase() === codeUpper);
     if(!encontrado){ mostrarMsg("❌ Código incorrecto", false); return; }
 
-    // Verificar si ya fue usado EN ESTE CELULAR
     let usados = JSON.parse(localStorage.getItem("sensi_usados") || "[]");
     if(usados.includes(encontrado)){
       mostrarMsg("⚠️ Este código ya ha sido ocupado", false);
       document.getElementById("menuCodigo").style.display = "none";
       return;
     }
-
-    // Marcar como usado en este celular
     usados.push(encontrado);
     localStorage.setItem("sensi_usados", JSON.stringify(usados));
-    // Guardar hora de canje
-    let historial = JSON.parse(localStorage.getItem("sensi_historial") || "[]");
-    historial.push({codigo: encontrado, hora: new Date().toLocaleString()});
-    localStorage.setItem("sensi_historial", JSON.stringify(historial));
 
     codigoCanjeado = encontrado;
     mostrarMsg("✅ Código válido. ¡Ya puedes desbloquear tu premio!", true);
@@ -153,27 +122,7 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
   }
   function copiar(){
     navigator.clipboard.writeText(codigoActual);
-    document.getElementById("btnCopiar").innerText = "✅ ¡COPIADO!";
   }
-
-  function abrirAdmin(){
-    let c = document.getElementById("codigoAdmin").value.trim();
-    if(c === "1234"){ mostrarAdmin(); }
-    else { document.getElementById("msgAdmin").style.display="block"; document.getElementById("msgAdmin").innerText="❌ Código incorrecto"; }
-  }
-  function mostrarAdmin(){
-    let h = JSON.parse(localStorage.getItem("sensi_historial") || "[]");
-    let html = h.length===0 ? "No hay códigos canjeados en este celular." : "";
-    h.forEach(x=>{ html += "🎁 " + x.codigo + "<br><small style='color:#888'>Canjeado: "+x.hora+"</small><br><br>"; });
-    document.getElementById("listaUsuarios").innerHTML = html;
-    document.getElementById("adminPanel").style.display = "block";
-    document.getElementById("btnFlotante").style.display = "none";
-  }
-  function cerrarAdmin(){
-    document.getElementById("adminPanel").style.display = "none";
-    document.getElementById("btnFlotante").style.display = "flex";
-  }
-  function abrirAdminFlotante(){ mostrarAdmin(); }
 </script>
 </body>
 </html>
