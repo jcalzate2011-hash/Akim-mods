@@ -32,12 +32,30 @@ button:active{transform:scale(.97)}
 .anuncio{background:#1a1a26;border-left:4px solid #ff2d55;padding:13px;border-radius:12px;margin-bottom:10px}
 .anuncio p{color:#b5b5c0;font-size:13px;margin-top:4px;line-height:1.5}.fecha{font-size:11px;color:#777;margin-top:5px}
 .tienda{background:#1a1a26;border-radius:20px;padding:18px;margin:0 16px 16px;text-align:center;border:1px solid #2a2a3a}
-.tienda p{color:#b5b5c0;font-size:13px;margin:8px 0 12px}
 footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
+#tiendaPage{display:none;padding:0 16px 90px}
+.tienda-top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.btn-volver{background:#2f2f44;color:#fff;width:auto;padding:10px 14px;margin:0}
+.sorteo{background:#15151f;border:1px solid #ffe600;border-left:4px solid #ffe600;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sorteo small{color:#ffe600;font-weight:800;font-size:12px}
+.sorteo b{font-size:16px}
+.sorteo span{font-size:22px;background:#ffe600;color:#000;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{background:#15151f;border:1px solid #2e2e40;border-radius:16px;padding:16px;text-align:left;cursor:pointer;position:relative}
+.pack.sel{border:2px solid #ff2d55;background:#22121a;box-shadow:0 0 0 2px rgba(255,45,85,.3)}
+.pack .fila{display:flex;gap:10px;align-items:center}
+.hex{width:42px;height:42px;background:linear-gradient(180deg,#ffd76e,#e8a81c);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:20px}
+.pack b{font-size:24px;line-height:1}.pack small{color:#999;font-size:13px}
+.pack .precio{color:#8ecbff;font-weight:900;text-align:right;margin-top:10px;font-size:16px}
+.barra{position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:1px solid #222;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.barra p{font-size:14px;color:#aaa}
+.btn-continuar{width:auto;padding:14px 22px;background:#333;color:#888;margin:0}
+.btn-continuar.on{background:#ff2d55;color:#fff;box-shadow:0 4px 0 #8a0f24}
 </style>
 </head>
 <body>
 
+<div id="mainPage">
 <header><div class="logo"><div class="cubo"></div>SENSI <span>TX</span></div></header>
 
 <div class="hero">
@@ -50,7 +68,6 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
   <input id="inputCodigo" placeholder="ESCRIBE TU CÓDIGO">
   <button class="btn-canjear" onclick="canjear()">CANJEAR</button>
   <p id="msg"></p>
-
   <div id="menuCodigo">
     <div class="code-box" id="codigo">•••• - ••••</div>
     <button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button>
@@ -68,36 +85,47 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 
 <div class="tienda">
   <h3>🛒 Tiendita Sensi Tx</h3>
-  <p>Próximamente: skins, pases y más.</p>
-  <button style="background:#2f2f44;color:#fff;border:1px solid #4a4a60" onclick="document.getElementById('msgTienda').style.display='block'">ENTRAR A LA TIENDITA</button>
-  <p id="msgTienda" style="display:none;color:#ffcc00;margin-top:10px;font-size:13px">⏳ La tiendita aún no está disponible. ¡Vuelve pronto!</p>
+  <button style="background:#2f2f44;color:#fff;border:1px solid #4a4a60" onclick="abrirTienda()">ENTRAR A LA TIENDITA</button>
+</div>
+<footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
 </div>
 
-<footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
+<div id="tiendaPage">
+  <div class="tienda-top">
+    <button class="btn-volver" onclick="cerrarTienda()">← Volver</button>
+    <div class="logo" style="font-size:20px"><div class="cubo"></div>SENSI <span>TX</span></div>
+  </div>
+
+  <div class="sorteo">
+    <div><small>PRÓXIMO SORTEO</small><br><b>LLUVIA DE ROBUX 🪙</b></div>
+    <span>→</span>
+  </div>
+
+  <h3 style="margin-bottom:12px">① ELEGÍ TU PACK</h3>
+  <div class="packs" id="packs"></div>
+
+  <div class="barra">
+    <p id="txtPack">Ningún pack elegido</p>
+    <button class="btn-continuar" id="btnCont" onclick="continuar()">CONTINUAR ›</button>
+  </div>
+</div>
 
 <script>
   const CODIGOS_VALIDOS = ["TxV1", "TxV2"];
-  const PREMIO_POR_CODIGO = { 
-    "TxV1": "AYVP5-JA89U-N7FTY",
-    "TxV2": "3HUM7-SD4BD-WPX6W"
-  };
-
-  let codigoActual = "";
-  let codigoCanjeado = "";
+  const PREMIO_POR_CODIGO = { "TxV1": "AYVP5-JA89U-N7FTY", "TxV2": "3HUM7-SD4BD-WPX6W" };
+  let codigoActual = "", codigoCanjeado = "";
 
   function mostrarMsg(texto, esOk){
     let m = document.getElementById("msg");
     m.style.display = "block"; m.innerText = texto;
     m.className = esOk ? "ok" : "err";
   }
-
   function canjear(){
     let code = document.getElementById("inputCodigo").value.trim();
     if(!code){ mostrarMsg("Escribe un código primero", false); return; }
     let codeUpper = code.toUpperCase();
     let encontrado = CODIGOS_VALIDOS.find(c => c.toUpperCase() === codeUpper);
     if(!encontrado){ mostrarMsg("❌ Código incorrecto", false); return; }
-
     let usados = JSON.parse(localStorage.getItem("sensi_usados") || "[]");
     if(usados.includes(encontrado)){
       mostrarMsg("⚠️ Este código ya ha sido ocupado", false);
@@ -106,7 +134,6 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
     }
     usados.push(encontrado);
     localStorage.setItem("sensi_usados", JSON.stringify(usados));
-
     codigoCanjeado = encontrado;
     mostrarMsg("✅ Código válido. ¡Ya puedes desbloquear tu premio!", true);
     document.getElementById("menuCodigo").style.display = "block";
@@ -115,7 +142,6 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
     document.getElementById("btnCopiar").style.display = "none";
     document.getElementById("btnOficial").style.display = "none";
   }
-
   function revelar(){
     codigoActual = PREMIO_POR_CODIGO[codigoCanjeado] || "SIN-STOCK";
     document.getElementById("codigo").innerText = codigoActual;
@@ -123,9 +149,51 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
     document.getElementById("btnCopiar").style.display = "block";
     document.getElementById("btnOficial").style.display = "block";
   }
-  function copiar(){
-    navigator.clipboard.writeText(codigoActual);
+  function copiar(){ navigator.clipboard.writeText(codigoActual); }
+
+  const PACKS = [
+    {robux:10, precio:"COP 588"},
+    {robux:20, precio:"COP 1.130"},
+    {robux:30, precio:"COP 1.654"},
+    {robux:40, precio:"COP 2.170"},
+    {robux:50, precio:"COP 2.298"},
+    {robux:100, precio:"COP 4.199"},
+    {robux:150, precio:"COP 6.270"},
+    {robux:200, precio:"COP 8.032"},
+  ];
+  let packElegido = null;
+
+  function abrirTienda(){
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("tiendaPage").style.display = "block";
+    window.scrollTo(0,0);
   }
+  function cerrarTienda(){
+    document.getElementById("tiendaPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+    window.scrollTo(0,0);
+  }
+  function pintarPacks(){
+    let html = "";
+    PACKS.forEach((p,i)=>{
+      html += `<div class="pack" id="pack${i}" onclick="elegirPack(${i})"><div class="fila"><div class="hex">⬢</div><div><b>${p.robux}</b><br><small>ROBUX</small></div></div><div class="precio">${p.precio}</div></div>`;
+    });
+    document.getElementById("packs").innerHTML = html;
+  }
+  function elegirPack(i){
+    packElegido = PACKS[i];
+    document.querySelectorAll(".pack").forEach(el=>el.classList.remove("sel"));
+    document.getElementById("pack"+i).classList.add("sel");
+    document.getElementById("txtPack").innerHTML = `<b style="color:#fff">${packElegido.robux} Robux</b> - ${packElegido.precio}`;
+    document.getElementById("btnCont").classList.add("on");
+  }
+  function continuar(){
+    if(!packElegido){ return; }
+    const MI_WHATSAPP = "573226960384";
+    const texto = `Hola buenas deseo comprar el pack ${packElegido.robux} Robux por ${packElegido.precio}`;
+    window.open("https://wa.me/" + MI_WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
+  }
+  pintarPacks();
 </script>
 </body>
 </html>
