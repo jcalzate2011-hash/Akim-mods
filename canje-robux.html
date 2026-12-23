@@ -18,8 +18,8 @@ header{background:#12121c;padding:14px 16px;display:flex;align-items:center;just
 .hero p{color:#b5b5c0;margin-top:10px;font-size:14px;line-height:1.5}
 .card{background:linear-gradient(180deg,#1e1e2e,#17171f);border:1px solid #2e2e40;border-radius:20px;padding:20px;margin:0 16px 16px}
 .card h2{font-size:19px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3a4d;background:#0d0d14;color:#fff;font-size:15px;margin-top:12px;outline:none}
-input:focus{border-color:#ff2d55}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3a4d;background:#0d0d14;color:#fff;font-size:15px;margin-top:12px;outline:none}
+input:focus,textarea:focus{border-color:#ff2d55}
 input.pass{text-transform:none}
 button{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
 button:active{transform:scale(.97)}
@@ -34,6 +34,7 @@ button:active{transform:scale(.97)}
 #msg.ok{color:#00d084}#msg.err{color:#ff4d6a}
 .section{padding:0 16px 16px}.section h3{margin:12px 0 10px}
 .anuncio{background:#1a1a26;border-left:4px solid #ff2d55;padding:13px;border-radius:12px;margin-bottom:10px}
+.anuncio.canje{border-left-color:#00d084}.anuncio.admin{border-left-color:#6366f1}
 .anuncio p{color:#b5b5c0;font-size:13px;margin-top:4px;line-height:1.5}.fecha{font-size:11px;color:#777;margin-top:5px}
 .tienda{background:#1a1a26;border-radius:20px;padding:18px;margin:0 16px 16px;text-align:center;border:1px solid #2a2a3a}
 footer{text-align:center;padding:18px;color:#777;font-size:12px}
@@ -76,11 +77,19 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px}
 .login-tabs button.act{background:#ff2d55;color:#fff}
 #loginMsg{font-size:13px;margin-top:10px;font-weight:700;display:none}
 #loginMsg.ok{color:#00d084}#loginMsg.err{color:#ff4d6a}
-/* VERIFICADO DIBUJADO CON SVG */
 .verified-svg{display:inline-block;vertical-align:middle;margin-left:5px;line-height:0;filter:drop-shadow(0 2px 4px rgba(0,123,255,.6))}
-.verified-svg svg{width:20px;height:20px}
-.verified-svg.big svg{width:24px;height:24px}
-/* ADMIN FLOTANTE */
+.verified-svg svg{width:20px;height:20px}.verified-svg.big svg{width:24px;height:24px}
+/* RESEÑAS */
+.resena{background:#1a1a26;border:1px solid #2e2e40;border-radius:16px;padding:14px;margin-bottom:12px}
+.resena img{width:100%;border-radius:12px;margin:10px 0;max-height:300px;object-fit:cover;display:block}
+.resena-head{display:flex;justify-content:space-between;align-items:center}
+.estrellas{font-size:20px;color:#ffe600;letter-spacing:2px}
+.estrella-btn{font-size:34px;background:none;border:none;color:#444;cursor:pointer;width:auto;padding:0;margin:0}
+.estrella-btn.sel{color:#ffe600}
+.btn-foto{background:#2f2f44;color:#fff;border:1px dashed #6a6a80}
+#previewFoto{width:100%;border-radius:12px;margin-top:10px;display:none;max-height:260px;object-fit:cover}
+#boxEstrellas{display:none;background:#1a1a26;border:1px solid #ffe600;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+/* ADMIN */
 #adminOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:300;align-items:center;justify-content:center;padding:12px}
 #adminOverlay.open{display:flex}
 .admin-shell{background:#0f0f17;border:1px solid #2a2a3d;border-radius:18px;width:100%;max-width:980px;height:92vh;max-height:860px;display:flex;overflow:hidden;animation:pop .2s ease}
@@ -126,7 +135,22 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text
 <header><div class="logo"><div class="cubo"></div>SENSI <span>TX</span></div><button class="btn-salir" onclick="cerrarSesion()">Salir</button></header>
 <div class="hero"><h1>Hola <span id="nombreUser">Tx</span><span id="miVerificado"></span> 👋<br>Códigos Gratis<br><span>Para la Comunidad</span></h1><p>Escribe el código de esta semana para desbloquear tu premio. Cada código solo se puede usar 1 vez.</p></div>
 <div class="card"><h2>🔑 Canjear Código</h2><input id="inputCodigo" placeholder="ESCRIBE TU CÓDIGO"><button class="btn-canjear" id="btnCanjear" onclick="canjear()">CANJEAR</button><p id="msg"></p><div id="menuCodigo"><div class="code-box" id="codigo">•••• - ••••</div><button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button><button class="btn-copiar" id="btnCopiar" onclick="copiar()">📋 COPIAR CÓDIGO</button><a class="btn-oficial" id="btnOficial" href="https://www.roblox.com/redeem" target="_blank">PÁGINA OFICIAL DE CANJE ↗</a></div></div>
-<div class="section"><h3>📢 Anuncios del Juego</h3><div class="anuncio"><b>🔥 NUEVO CÓDIGO CADA SEMANA</b><p>Estamos subiendo códigos nuevos cada semana. Pendiente a la comunidad.</p><div class="fecha">Hoy • Sensi Tx</div></div><div class="anuncio"><b>🎮 TORNEO DE LA COMUNIDAD</b><p>Pronto abrimos torneo con premios.</p><div class="fecha">Próximamente • Sensi Tx</div></div><div class="anuncio"><b>⚠️ CANJEA SOLO EN LA PÁGINA OFICIAL</b><p>Nunca pongas tu contraseña de Roblox en ninguna página.</p><div class="fecha">Importante • Sensi Tx</div></div></div>
+
+<div class="section"><h3>📢 Anuncios</h3><div id="listaAnuncios"><p style="color:#777;font-size:13px">Cargando anuncios...</p></div></div>
+
+<div class="section"><h3>⭐ Reseñas</h3>
+<div class="card" style="margin:0 0 14px">
+<input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="previewFoto(event)">
+<button class="btn-foto" onclick="document.getElementById('inputFoto').click()">🖼️ Escoger foto de tu galería</button>
+<img id="previewFoto">
+<textarea id="textoResena" rows="2" placeholder="Escribe tu reseña... Ej: ¡Si me llegó el código, 100% real!" style="resize:none"></textarea>
+<button class="btn-canjear" onclick="prepararResena()">ENVIAR RESEÑA</button>
+<div id="boxEstrellas"><p style="font-weight:800">¿Cuántas estrellas le das?</p><div style="display:flex;justify-content:center;gap:4px"><button class="estrella-btn" onclick="elegirEstrella(1)">★</button><button class="estrella-btn" onclick="elegirEstrella(2)">★</button><button class="estrella-btn" onclick="elegirEstrella(3)">★</button><button class="estrella-btn" onclick="elegirEstrella(4)">★</button><button class="estrella-btn" onclick="elegirEstrella(5)">★</button></div><p id="txtEstrellas" style="font-size:13px;color:#aaa;margin-top:6px">Toca las estrellas</p><button style="background:#ffe600;color:#000" onclick="publicarResena()">PUBLICAR RESEÑA ⭐</button></div>
+<p id="msgResena" style="font-size:12px;margin-top:8px;text-align:center"></p>
+</div>
+<div id="listaResenas"></div>
+</div>
+
 <div class="tienda"><h3>🛒 Tiendita Sensi Tx</h3><button style="background:#2f2f44;color:#fff;border:1px solid #4a4a60" onclick="abrirTienda()">ENTRAR A LA TIENDITA</button></div>
 <footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
 </div>
@@ -145,6 +169,8 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text
       <div class="admin-nav-item" data-sec="usuarios" onclick="adminGo('usuarios')">👥 Usuarios</div>
       <div class="admin-nav-item" data-sec="codigos" onclick="adminGo('codigos')">🎁 Códigos</div>
       <div class="admin-nav-label">Sistema</div>
+      <div class="admin-nav-item" data-sec="anuncios" onclick="adminGo('anuncios')">📢 Anuncios</div>
+      <div class="admin-nav-item" data-sec="resenas" onclick="adminGo('resenas')">⭐ Reseñas</div>
       <div class="admin-nav-item" data-sec="chat" onclick="adminGo('chat')">💬 Chat en vivo</div>
       <div class="admin-nav-item" data-sec="ajustes" onclick="adminGo('ajustes')">⚙️ Ajustes</div>
     </div>
@@ -163,26 +189,32 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text
       <div class="admin-card"><h2>💬 Últimos mensajes</h2><div id="dashChat" style="color:#8a8aa0;font-size:13px">Cargando...</div></div>
     </div>
     <div id="sec-usuarios" style="display:none">
-      <div class="admin-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Usuarios registrados</h2><div class="search-box" style="min-width:220px">🔍 <input id="buscadorUsuarios" placeholder="Buscar por nombre..." oninput="renderUsuarios()"></div></div><div style="overflow-x:auto"><table><thead><tr><th>Jugador</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="tablaUsuarios"></tbody></table></div><p style="color:#8a8aa0;font-size:12px;margin-top:10px">Toca un jugador para desplegar Verificación, Banear y Eliminar.</p></div>
+      <div class="admin-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Usuarios registrados</h2><div class="search-box" style="min-width:220px">🔍 <input id="buscadorUsuarios" placeholder="Buscar por nombre..." oninput="renderUsuarios()"></div></div><div style="overflow-x:auto"><table><thead><tr><th>Jugador</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="tablaUsuarios"></tbody></table></div></div>
     </div>
     <div id="sec-codigos" style="display:none">
-      <div class="admin-card"><h2>➕ Crear código nuevo - solo se guarda en Firebase</h2><input id="nuevoCodigo" class="admin-input" placeholder="CÓDIGO EJ: TxV3"><input id="nuevoPremio" class="admin-input" placeholder="PREMIO EJ: XXXX-XXXX-XXXX"><button class="btn-admin btn-primary-admin" onclick="crearCodigo()">Crear código en Firebase</button><p id="msgCodigo" style="font-size:12px;margin-top:8px;color:#8a8aa0"></p><p style="font-size:11px;color:#f59e0b;margin-top:6px">⚠️ Si ya tenías TxV1 y TxV2, créalos aquí de nuevo una sola vez. Ya no están en el HTML, nadie los puede robar.</p></div>
-      <div class="admin-card"><h2>🎁 Códigos existentes - solo en Firebase</h2><div style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Premio</th><th>Estado</th><th>Usado por</th><th>Acción</th></tr></thead><tbody id="tablaCodigos"></tbody></table></div><p style="font-size:11px;color:#8a8aa0;margin-top:8px">🔄 Resetear = borra quién lo usó y queda LIBRE otra vez.<br>🗑️ Borrar = elimina el código para siempre.</p></div>
+      <div class="admin-card"><h2>➕ Crear código nuevo - solo en Firebase</h2><input id="nuevoCodigo" class="admin-input" placeholder="CÓDIGO EJ: TxV3"><input id="nuevoPremio" class="admin-input" placeholder="PREMIO EJ: XXXX-XXXX-XXXX"><button class="btn-admin btn-primary-admin" onclick="crearCodigo()">Crear código en Firebase</button><p id="msgCodigo" style="font-size:12px;margin-top:8px;color:#8a8aa0"></p></div>
+      <div class="admin-card"><h2>🎁 Códigos existentes</h2><div style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Premio</th><th>Estado</th><th>Usado por</th><th>Acción</th></tr></thead><tbody id="tablaCodigos"></tbody></table></div></div>
+    </div>
+    <div id="sec-anuncios" style="display:none">
+      <div class="admin-card"><h2>📢 Publicar anuncio - Mini chat</h2><p style="font-size:12px;color:#8a8aa0">Lo que escribas aquí aparece al instante en Anuncios para todos.</p><textarea id="textoAnuncioAdmin" rows="2" placeholder="Escribe un anuncio... Ej: Nuevo código mañana a las 5pm 🔥" style="resize:none"></textarea><button class="btn-admin btn-primary-admin" onclick="enviarAnuncioAdmin()">📤 Enviar Anuncio</button></div>
+      <div class="admin-card"><h2>📢 Anuncios publicados</h2><div id="adminListaAnuncios" style="font-size:13px;color:#8a8aa0">Cargando...</div></div>
+    </div>
+    <div id="sec-resenas" style="display:none">
+      <div class="admin-card"><h2>⭐ Reseñas publicadas</h2><div id="adminListaResenas" style="font-size:13px;color:#8a8aa0">Cargando...</div></div>
     </div>
     <div id="sec-chat" style="display:none">
       <div class="admin-card"><h2>💬 Moderación del chat</h2><div id="adminChatList" style="font-size:13px;color:#8a8aa0">Cargando...</div><button class="btn-admin btn-danger-admin" onclick="limpiarChat()">🗑️ Borrar todo el chat</button></div>
     </div>
     <div id="sec-ajustes" style="display:none">
-      <div class="admin-card"><h2>⚙️ Ajustes</h2><p style="font-size:13px;color:#8a8aa0;line-height:1.6">Panel conectado a <b style="color:#fff">TX CHAT ONLINE</b> en Firebase.<br>Colecciones: <b style="color:#fff">sensi_usuarios</b> • <b style="color:#fff">sensi_codigos</b> • <b style="color:#fff">sensi_chat</b></p><button class="btn-admin btn-ghost-admin" onclick="limpiarChat()">Limpiar chat</button><button class="btn-admin btn-danger-admin" onclick="cerrarAdmin()">Cerrar panel</button></div>
+      <div class="admin-card"><h2>⚙️ Ajustes</h2><p style="font-size:13px;color:#8a8aa0;line-height:1.6">Panel conectado a <b style="color:#fff">TX CHAT ONLINE</b><br>Colecciones: sensi_usuarios • sensi_codigos • sensi_chat • sensi_anuncios • sensi_resenas</p><button class="btn-admin btn-ghost-admin" onclick="limpiarChat()">Limpiar chat</button><button class="btn-admin btn-danger-admin" onclick="cerrarAdmin()">Cerrar panel</button></div>
     </div>
   </div>
 </div>
 </div>
 
 <script>
-// NINGÚN PREMIO EN EL HTML - TODO ESTÁ EN FIREBASE
-let codigoActual="",codigoCanjeado="",modoLogin='login',_premioActual="";
-function verifiedSVG(big){return `<span class="verified-svg ${big?'big':''}"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="vg${big?'b':'s'}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4CC3FF"/><stop offset="55%" stop-color="#007BFF"/><stop offset="100%" stop-color="#0048D9"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#vg${big?'b':'s'})" stroke="white" stroke-width="1.2"/><ellipse cx="8.5" cy="6.5" rx="4" ry="2.2" fill="white" opacity="0.35"/><path d="M7.2 12.6 L10.2 15.6 L17.2 8.6" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>`;}
+let codigoActual="",codigoCanjeado="",modoLogin='login',_premioActual="",fotoResena="",estrellasElegidas=0;
+function verifiedSVG(big){return `<span class="verified-svg ${big?'big':''}"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="vg${big?'b':'s'}${Math.random().toString(36).slice(2,5)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4CC3FF"/><stop offset="55%" stop-color="#007BFF"/><stop offset="100%" stop-color="#0048D9"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="#007BFF" stroke="white" stroke-width="1.2"/><ellipse cx="8.5" cy="6.5" rx="4" ry="2.2" fill="white" opacity="0.35"/><path d="M7.2 12.6 L10.2 15.6 L17.2 8.6" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>`;}
 function mostrarMsg(t,ok){let m=document.getElementById("msg");m.style.display="block";m.innerText=t;m.className=ok?"ok":"err";}
 function mostrarLoginMsg(t,ok){let m=document.getElementById("loginMsg");m.style.display="block";m.innerText=t;m.className=ok?"ok":"err";}
 function cambiarTab(m){modoLogin=m;document.getElementById("tabLogin").classList.toggle("act",m==="login");document.getElementById("tabCrear").classList.toggle("act",m==="crear");document.getElementById("btnLogin").innerText=m==="login"?"ENTRAR":"CREAR CUENTA";}
@@ -201,15 +233,20 @@ function cerrarChat(){document.getElementById("chatPage").style.display="none";d
 function abrirChat(){document.getElementById("tiendaPage").style.display="none";document.getElementById("chatPage").style.display="flex";document.getElementById("chatTexto").value="¡Yo participo!";window.iniciarFirebase&&window.iniciarFirebase();}
 function cerrarAdmin(){document.getElementById("adminOverlay").classList.remove("open");}
 function abrirAdmin(){document.getElementById("adminOverlay").classList.add("open");document.getElementById("adminNombre").innerText=localStorage.getItem("sensi_nombre")||"Admin";document.getElementById("adminAva").innerText=(localStorage.getItem("sensi_nombre")||"A").slice(0,1).toUpperCase();if(window.adminRefresh)window.adminRefresh();}
-function adminGo(sec){document.querySelectorAll(".admin-nav-item").forEach(e=>e.classList.remove("active"));document.querySelector(`.admin-nav-item[data-sec="${sec}"]`).classList.add("active");["dashboard","usuarios","codigos","chat","ajustes"].forEach(s=>{document.getElementById("sec-"+s).style.display=s===sec?"block":"none";});const tit={dashboard:["Dashboard","Bienvenido de vuelta 👋"],usuarios:["Usuarios","Gestiona tus jugadores"],codigos:["Códigos","Crea y libera códigos"],chat:["Chat en vivo","Modera los mensajes"],ajustes:["Configuración","Ajustes del sistema"]};document.getElementById("adminTitle").innerText=tit[sec][0];document.getElementById("adminSubTitle").innerText=tit[sec][1];document.getElementById("adminSide").classList.remove("mobile-open");}
+function adminGo(sec){document.querySelectorAll(".admin-nav-item").forEach(e=>e.classList.remove("active"));document.querySelector(`.admin-nav-item[data-sec="${sec}"]`).classList.add("active");["dashboard","usuarios","codigos","anuncios","resenas","chat","ajustes"].forEach(s=>{document.getElementById("sec-"+s).style.display=s===sec?"block":"none";});const tit={dashboard:["Dashboard","Bienvenido de vuelta 👋"],usuarios:["Usuarios","Gestiona tus jugadores"],codigos:["Códigos","Crea y libera códigos"],anuncios:["Anuncios","Publica anuncios en vivo"],resenas:["Reseñas","Modera las reseñas"],chat:["Chat en vivo","Modera los mensajes"],ajustes:["Configuración","Ajustes del sistema"]};document.getElementById("adminTitle").innerText=tit[sec][0];document.getElementById("adminSubTitle").innerText=tit[sec][1];document.getElementById("adminSide").classList.remove("mobile-open");}
 async function canjear(){if(window.canjearFirebase)return window.canjearFirebase();}
 async function accionLogin(){if(window.loginFirebase)return window.loginFirebase();}
 function cerrarSesion(){localStorage.removeItem("sensi_sesion");localStorage.removeItem("sensi_nombre");location.reload();}
 function pintarMiVerificado(){let v=localStorage.getItem("sensi_verificado")==="1";document.getElementById("miVerificado").innerHTML=v?verifiedSVG(true):'';}
-function entrarComo(n){localStorage.setItem("sensi_nombre",n);localStorage.setItem("sensi_sesion",n);document.getElementById("loginPage").style.display="none";document.getElementById("mainPage").style.display="block";document.getElementById("nombreUser").innerText=n;pintarMiVerificado();if(window.refrescarMiVerificado)window.refrescarMiVerificado();}
+function entrarComo(n){localStorage.setItem("sensi_nombre",n);localStorage.setItem("sensi_sesion",n);document.getElementById("loginPage").style.display="none";document.getElementById("mainPage").style.display="block";document.getElementById("nombreUser").innerText=n;pintarMiVerificado();if(window.refrescarMiVerificado)window.refrescarMiVerificado();if(window.iniciarPublico)window.iniciarPublico();}
 let sesionGuardada=localStorage.getItem("sensi_sesion");if(sesionGuardada){entrarComo(sesionGuardada);}
-let adminUsuarios=[],adminCodigos=[],adminMensajes=[];
+let adminUsuarios=[],adminCodigos=[],adminMensajes=[],adminAnuncios=[],adminResenas=[];
 function toggleExpandRow(id){let el=document.getElementById("exp-"+id);if(el)el.style.display=el.style.display==="table-row"?"none":"table-row";}
+function previewFoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=(ev)=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas");let max=800;let w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);fotoResena=c.toDataURL("image/jpeg",0.75);document.getElementById("previewFoto").src=fotoResena;document.getElementById("previewFoto").style.display="block";};img.src=ev.target.result;};r.readAsDataURL(f);}
+function prepararResena(){let t=document.getElementById("textoResena").value.trim();if(!t){document.getElementById("msgResena").innerText="Escribe tu reseña primero";document.getElementById("msgResena").style.color="#ff4d6a";return;}document.getElementById("boxEstrellas").style.display="block";document.getElementById("boxEstrellas").scrollIntoView({behavior:"smooth",block:"center"});}
+function elegirEstrella(n){estrellasElegidas=n;document.querySelectorAll(".estrella-btn").forEach((b,i)=>{b.classList.toggle("sel",i<n);});document.getElementById("txtEstrellas").innerText=n+" de 5 estrellas ⭐";}
+function publicarResena(){if(window.publicarResenaFirebase)return window.publicarResenaFirebase();}
+function enviarAnuncioAdmin(){if(window.enviarAnuncioFirebase)return window.enviarAnuncioFirebase();}
 </script>
 
 <script type="module">
@@ -219,7 +256,7 @@ import {getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,serverTime
 const firebaseConfig={apiKey:"AIzaSyDUCnfFlWHqVAMs27Ij7ASN3MxgLBqCdl4",authDomain:"tx-chat-online.firebaseapp.com",projectId:"tx-chat-online",storageBucket:"tx-chat-online.firebasestorage.app",messagingSenderId:"840037281527",appId:"1:840037281527:web:0b963f132c2e911ae1edf2",measurementId:"G-DZ4SB0RSWQ"};
 const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
 let miId=localStorage.getItem("sensi_uid")||("u_"+Math.random().toString(36).slice(2,10));localStorage.setItem("sensi_uid",miId);
-let chatIniciado=false;signInAnonymously(auth).catch(()=>{});
+let chatIniciado=false,publicoIniciado=false;signInAnonymously(auth).catch(()=>{});
 async function hashPass(p){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
 window.refrescarMiVerificado=async function(){let n=localStorage.getItem("sensi_sesion");if(!n)return;let c=n.toLowerCase().replace(/\s+/g,"_");try{let s=await getDoc(doc(db,"sensi_usuarios",c));if(s.exists()){localStorage.setItem("sensi_verificado",s.data().verificado?"1":"0");pintarMiVerificado();}}catch(e){}};
 window.loginFirebase=async function(){
@@ -234,12 +271,30 @@ window.loginFirebase=async function(){
   }catch(e){mostrarLoginMsg("⚠️ Error de conexión, revisa las reglas",false);}
   document.getElementById("btnLogin").innerText=modoLogin==="login"?"ENTRAR":"CREAR CUENTA";
 };
-// CANJEAR SOLO DESDE FIREBASE - NADA EN EL HTML
+// ANUNCIOS + RESEÑAS EN TIEMPO REAL PARA TODOS
+window.iniciarPublico=function(){
+  if(publicoIniciado)return;publicoIniciado=true;
+  onSnapshot(query(collection(db,"sensi_anuncios"),orderBy("creado","desc"),limit(20)),(snap)=>{
+    let cont=document.getElementById("listaAnuncios");
+    if(snap.empty){cont.innerHTML=`<div class="anuncio"><b>👋 Bienvenidos a Sensi Tx</b><p>Pronto habrá anuncios y canjes aquí en tiempo real.</p><div class="fecha">Sensi Tx</div></div>`;return;}
+    let html="";
+    snap.forEach(d=>{let a=d.data();let fecha=a.creado?new Date(a.creado.seconds*1000).toLocaleString("es-CO",{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):"Ahora";let clase=a.tipo==="canje"?"canje":a.tipo==="admin"?"admin":"";let icono=a.tipo==="canje"?"🎁":a.tipo==="admin"?"📢":"📢";html+=`<div class="anuncio ${clase}"><b>${icono} ${a.titulo||"Anuncio"}</b><p>${a.texto||""}</p><div class="fecha">${fecha} • ${a.autor||"Sensi Tx"}</div></div>`;});
+    cont.innerHTML=html;
+  });
+  onSnapshot(query(collection(db,"sensi_resenas"),orderBy("creado","desc"),limit(20)),(snap)=>{
+    let cont=document.getElementById("listaResenas");
+    if(snap.empty){cont.innerHTML=`<p style="color:#777;font-size:13px">Aún no hay reseñas. ¡Sé el primero en dejar la tuya!</p>`;return;}
+    let html="";
+    snap.forEach(d=>{let r=d.data();let estrellas="★".repeat(r.estrellas||5)+"☆".repeat(5-(r.estrellas||5));html+=`<div class="resena"><div class="resena-head"><b>${r.nombre} ${r.verificado?verifiedSVG(false):''}</b><span class="estrellas">${estrellas}</span></div>${r.foto?`<img src="${r.foto}">`:""}<p style="color:#ccc;font-size:14px;line-height:1.5">${r.texto}</p><div class="fecha">${r.creado?new Date(r.creado.seconds*1000).toLocaleDateString("es-CO"):""}</div></div>`;});
+    cont.innerHTML=html;
+  });
+};
+if(localStorage.getItem("sensi_sesion")){window.iniciarPublico();}
 window.canjearFirebase=async function(){
   let btn=document.getElementById("btnCanjear");let codeInput=document.getElementById("inputCodigo").value.trim();
   if(!codeInput){mostrarMsg("Escribe un código primero",false);return;}
   if(codeInput==="1234tx"){document.getElementById("inputCodigo").value="";abrirAdmin();return;}
-  let docId=codeInput.toUpperCase();
+  let docId=codeInput.toUpperCase();let nombreUser=localStorage.getItem("sensi_nombre")||"Invitado";
   btn.disabled=true;btn.innerText="VERIFICANDO...";
   try{
     let ref=doc(db,"sensi_codigos",docId);
@@ -247,19 +302,39 @@ window.canjearFirebase=async function(){
       let snap=await t.get(ref);
       if(!snap.exists())return{noExiste:true};
       if(snap.data().usado===true)return{yaUsado:true,usadoPor:snap.data().usadoPorNombre||"alguien"};
-      t.update(ref,{usado:true,usadoPorUid:miId,usadoPorNombre:localStorage.getItem("sensi_nombre")||"Invitado",usadoEn:serverTimestamp()});
+      t.update(ref,{usado:true,usadoPorUid:miId,usadoPorNombre:nombreUser,usadoEn:serverTimestamp()});
       return{yaUsado:false,premio:snap.data().premio||""};
     });
     if(res.noExiste){mostrarMsg("❌ Código incorrecto",false);}
-    else if(res.yaUsado){mostrarMsg("❌ Este código ya fue usado por "+res.usadoPor+", ya no se puede canjear en otro celular",false);document.getElementById("menuCodigo").style.display="none";}
-    else{_premioActual=res.premio;codigoCanjeado=docId;mostrarMsg("✅ Código válido. ¡Eres el único que lo canjeó! Desbloquea tu premio",true);document.getElementById("menuCodigo").style.display="block";document.getElementById("codigo").innerText="•••• - ••••";document.getElementById("btnRevelar").style.display="block";document.getElementById("btnCopiar").style.display="none";document.getElementById("btnOficial").style.display="none";}
+    else if(res.yaUsado){mostrarMsg("❌ Este código ya fue usado por "+res.yaUsado+"",false);mostrarMsg("❌ Este código ya fue usado por "+res.usadoPor+", ya no se puede canjear en otro celular",false);document.getElementById("menuCodigo").style.display="none";}
+    else{
+      _premioActual=res.premio;codigoCanjeado=docId;
+      // ANUNCIO AUTOMÁTICO DE CANJE
+      await addDoc(collection(db,"sensi_anuncios"),{tipo:"canje",titulo:`${nombreUser} canjeó un código`,texto:`🎁 ${nombreUser} acaba de canjear el código ${docId}. ¡Felicidades!`,autor:"Sensi Tx",creado:serverTimestamp()});
+      mostrarMsg("✅ Código válido. ¡Eres el único que lo canjeó! Desbloquea tu premio",true);document.getElementById("menuCodigo").style.display="block";document.getElementById("codigo").innerText="•••• - ••••";document.getElementById("btnRevelar").style.display="block";document.getElementById("btnCopiar").style.display="none";document.getElementById("btnOficial").style.display="none";
+    }
   }catch(e){console.log(e);mostrarMsg("⚠️ Error de conexión",false);}
   btn.disabled=false;btn.innerText="CANJEAR";
 };
-window.adminRefresh=async function(){await Promise.all([cargarAdminUsuarios(),cargarAdminCodigos(),cargarAdminChat()]);actualizarStatsAdmin();};
-async function cargarAdminUsuarios(){try{let s=await getDocs(collection(db,"sensi_usuarios"));adminUsuarios=s.docs.map(d=>({id:d.id,...d.data()}));renderUsuarios();}catch(e){console.log(e);}}
-async function cargarAdminCodigos(){try{let s=await getDocs(collection(db,"sensi_codigos"));adminCodigos=s.docs.map(d=>({id:d.id,...d.data()}));renderCodigos();}catch(e){console.log(e);}}
-async function cargarAdminChat(){try{let q=query(collection(db,"sensi_chat"),orderBy("creado","desc"),limit(30));let s=await getDocs(q);adminMensajes=s.docs.map(d=>({id:d.id,...d.data()}));renderAdminChat();}catch(e){console.log(e);}}
+window.enviarAnuncioFirebase=async function(){
+  let txt=document.getElementById("textoAnuncioAdmin").value.trim();if(!txt)return;
+  await addDoc(collection(db,"sensi_anuncios"),{tipo:"admin",titulo:"Anuncio de Sensi Tx",texto:txt,autor:localStorage.getItem("sensi_nombre")||"Admin",creado:serverTimestamp()});
+  document.getElementById("textoAnuncioAdmin").value="";alert("Anuncio publicado ✅");
+};
+window.publicarResenaFirebase=async function(){
+  if(!estrellasElegidas){document.getElementById("txtEstrellas").innerText="Elige las estrellas primero ⭐";return;}
+  let texto=document.getElementById("textoResena").value.trim();if(!texto)return;
+  let nombre=localStorage.getItem("sensi_nombre")||"Invitado";let verif=localStorage.getItem("sensi_verificado")==="1";
+  await addDoc(collection(db,"sensi_resenas"),{nombre:nombre,texto:texto,foto:fotoResena||"",estrellas:estrellasElegidas,verificado:verif,creado:serverTimestamp()});
+  document.getElementById("textoResena").value="";document.getElementById("previewFoto").style.display="none";fotoResena="";estrellasElegidas=0;document.querySelectorAll(".estrella-btn").forEach(b=>b.classList.remove("sel"));document.getElementById("boxEstrellas").style.display="none";document.getElementById("msgResena").innerText="✅ Reseña publicada";document.getElementById("msgResena").style.color="#00d084";
+};
+// ADMIN
+window.adminRefresh=async function(){await Promise.all([cargarAdminUsuarios(),cargarAdminCodigos(),cargarAdminChat(),cargarAdminAnuncios(),cargarAdminResenas()]);actualizarStatsAdmin();};
+async function cargarAdminUsuarios(){try{let s=await getDocs(collection(db,"sensi_usuarios"));adminUsuarios=s.docs.map(d=>({id:d.id,...d.data()}));renderUsuarios();}catch(e){}}
+async function cargarAdminCodigos(){try{let s=await getDocs(collection(db,"sensi_codigos"));adminCodigos=s.docs.map(d=>({id:d.id,...d.data()}));renderCodigos();}catch(e){}}
+async function cargarAdminChat(){try{let q=query(collection(db,"sensi_chat"),orderBy("creado","desc"),limit(30));let s=await getDocs(q);adminMensajes=s.docs.map(d=>({id:d.id,...d.data()}));renderAdminChat();}catch(e){}}
+async function cargarAdminAnuncios(){try{let q=query(collection(db,"sensi_anuncios"),orderBy("creado","desc"),limit(30));let s=await getDocs(q);adminAnuncios=s.docs.map(d=>({id:d.id,...d.data()}));renderAdminAnuncios();}catch(e){}}
+async function cargarAdminResenas(){try{let q=query(collection(db,"sensi_resenas"),orderBy("creado","desc"),limit(30));let s=await getDocs(collection(db,"sensi_resenas"));adminResenas=s.docs.map(d=>({id:d.id,...d.data()}));renderAdminResenas();}catch(e){}}
 function actualizarStatsAdmin(){
   document.getElementById("statUsers").innerText=adminUsuarios.length;
   document.getElementById("statVerif").innerText=adminUsuarios.filter(u=>u.verificado).length;
@@ -276,14 +351,24 @@ window.renderUsuarios=function(){
   tb.innerHTML=lista.map(u=>{
     let fecha=u.creado?new Date(u.creado.seconds*1000).toLocaleDateString("es-CO"):"-";
     return `<tr class="user-row" onclick="toggleExpandRow('${u.id}')"><td><b>${u.nombre}</b> ${u.verificado?verifiedSVG(false):''}</td><td><span class="badge ${u.baneado?'bad':u.verificado?'ok':'blue'}">${u.baneado?'Baneado':u.verificado?'Verificado':'Activo'}</span></td><td>${fecha}</td><td>👁️ Ver</td></tr>
-    <tr class="user-expand" id="exp-${u.id}"><td colspan="4"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn btn-success-admin" onclick="toggleVerificadoAdmin('${u.id}',${u.verificado?'true':'false'})">${u.verificado?'Quitar Verificación':'✅ Verificación'}</button><button class="mini-btn ${u.baneado?'btn-success-admin':'btn-danger-admin'}" onclick="toggleBanAdmin('${u.id}',${u.baneado?'true':'false'})">${u.baneado?'Desbanear':'🚫 Banear'}</button><button class="mini-btn btn-danger-admin" onclick="eliminarUsuarioAdmin('${u.id}','${u.nombre}')">🗑️ Eliminar</button></div><p style="font-size:11px;color:#8a8aa0;margin-top:8px">ID: ${u.id}</p></td></tr>`;
+    <tr class="user-expand" id="exp-${u.id}"><td colspan="4"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn btn-success-admin" onclick="toggleVerificadoAdmin('${u.id}',${u.verificado?'true':'false'})">${u.verificado?'Quitar Verificación':'✅ Verificación'}</button><button class="mini-btn ${u.baneado?'btn-success-admin':'btn-danger-admin'}" onclick="toggleBanAdmin('${u.id}',${u.baneado?'true':'false'})">${u.baneado?'Desbanear':'🚫 Banear'}</button><button class="mini-btn btn-danger-admin" onclick="eliminarUsuarioAdmin('${u.id}','${u.nombre}')">🗑️ Eliminar</button></div></td></tr>`;
   }).join("");
 };
 window.renderCodigos=function(){
   let tb=document.getElementById("tablaCodigos");
   if(!adminCodigos.length){tb.innerHTML=`<tr><td colspan="5" style="text-align:center;color:#8a8aa0;padding:20px">No hay códigos. Crea TxV1 y TxV2 arriba.</td></tr>`;return;}
-  tb.innerHTML=adminCodigos.map(c=>`<tr><td><b>${c.codigo||c.id}</b></td><td style="font-size:11px;word-break:break-all">${c.premio||"-"}</td><td><span class="badge ${c.usado?'bad':'ok'}">${c.usado?'USADO':'LIBRE'}</span></td><td>${c.usado? (c.usadoPorNombre||"Alguien") : "Nadie lo ha usado"}</td><td><button class="mini-btn btn-warning-admin" onclick="resetearCodigo('${c.id}')">🔄 Resetear</button><button class="mini-btn btn-danger-admin" onclick="borrarCodigo('${c.id}')">🗑️ Borrar</button></td></tr>`).join("");
+  tb.innerHTML=adminCodigos.map(c=>`<tr><td><b>${c.codigo||c.id}</b></td><td style="font-size:11px;word-break:break-all">${c.premio||"-"}</td><td><span class="badge ${c.usado?'bad':'ok'}">${c.usado?'USADO':'LIBRE'}</span></td><td>${c.usado?(c.usadoPorNombre||"Alguien"):"Nadie lo ha usado"}</td><td><button class="mini-btn btn-warning-admin" onclick="resetearCodigo('${c.id}')">🔄 Resetear</button><button class="mini-btn btn-danger-admin" onclick="borrarCodigo('${c.id}')">🗑️ Borrar</button></td></tr>`).join("");
 };
+function renderAdminAnuncios(){
+  let cont=document.getElementById("adminListaAnuncios");
+  if(!adminAnuncios.length){cont.innerHTML="Sin anuncios";return;}
+  cont.innerHTML=adminAnuncios.map(a=>`<div style="padding:10px 0;border-bottom:1px solid #2a2a3d;display:flex;justify-content:space-between;gap:10px"><span><b>${a.titulo||"Anuncio"}</b><br><span style="color:#aaa">${a.texto||""}</span><br><small style="color:#777">${a.tipo||""} • ${a.autor||""}</small></span><button class="mini-btn btn-danger-admin" onclick="borrarAnuncio('${a.id}')">🗑️ Borrar</button></div>`).join("");
+}
+function renderAdminResenas(){
+  let cont=document.getElementById("adminListaResenas");
+  if(!adminResenas.length){cont.innerHTML="Sin reseñas";return;}
+  cont.innerHTML=adminResenas.map(r=>`<div style="padding:10px 0;border-bottom:1px solid #2a2a3d;display:flex;justify-content:space-between;gap:10px"><span><b>${r.nombre}</b> ${"★".repeat(r.estrellas||5)}<br><span style="color:#aaa">${r.texto||""}</span>${r.foto?`<br><img src="${r.foto}" style="width:120px;border-radius:8px;margin-top:6px">`:""}</span><button class="mini-btn btn-danger-admin" onclick="borrarResena('${r.id}')">🗑️ Borrar</button></div>`).join("");
+}
 function renderAdminChat(){
   let cont=document.getElementById("adminChatList");
   if(!adminMensajes.length){cont.innerHTML="Sin mensajes";return;}
@@ -298,11 +383,11 @@ window.crearCodigo=async function(){
   await setDoc(doc(db,"sensi_codigos",codigo),{codigo:codigo,premio:premio,usado:false,usadoPorNombre:"",usadoPorUid:"",creado:serverTimestamp()});
   document.getElementById("msgCodigo").innerText="✅ Código "+codigo+" guardado SOLO en Firebase";document.getElementById("nuevoCodigo").value="";document.getElementById("nuevoPremio").value="";await cargarAdminCodigos();actualizarStatsAdmin();
 };
-// RESETEAR = solo borra datos de uso, queda LIBRE
 window.resetearCodigo=async function(id){await updateDoc(doc(db,"sensi_codigos",id),{usado:false,usadoPorNombre:"",usadoPorUid:"",usadoEn:null});await cargarAdminCodigos();actualizarStatsAdmin();};
-// BORRAR = elimina el código para siempre
 window.borrarCodigo=async function(id){if(!confirm("¿Borrar el código "+id+" para siempre?"))return;await deleteDoc(doc(db,"sensi_codigos",id));await cargarAdminCodigos();actualizarStatsAdmin();};
-window.borrarMensaje=async function(id){try{await deleteDoc(doc(db,"sensi_chat",id));await cargarAdminChat();}catch(e){alert("No se pudo borrar. Revisa que publicaste las reglas nuevas de sensi_chat con delete: if true");}};
+window.borrarAnuncio=async function(id){if(!confirm("¿Borrar este anuncio?"))return;await deleteDoc(doc(db,"sensi_anuncios",id));await cargarAdminAnuncios();};
+window.borrarResena=async function(id){if(!confirm("¿Borrar esta reseña?"))return;await deleteDoc(doc(db,"sensi_resenas",id));await cargarAdminResenas();};
+window.borrarMensaje=async function(id){try{await deleteDoc(doc(db,"sensi_chat",id));await cargarAdminChat();}catch(e){alert("No se pudo borrar. Revisa que publicaste las reglas nuevas");}};
 window.limpiarChat=async function(){if(!confirm("¿Borrar TODO el chat?"))return;try{let s=await getDocs(collection(db,"sensi_chat"));for(let d of s.docs){await deleteDoc(doc(db,"sensi_chat",d.id));}await cargarAdminChat();alert("Chat limpio");}catch(e){alert("No se pudo. Publica las reglas nuevas primero");}};
 window.iniciarFirebase=async function(){
   if(chatIniciado)return;chatIniciado=true;try{await signInAnonymously(auth);}catch(e){}
