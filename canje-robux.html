@@ -14,16 +14,17 @@ header{background:#12121c;padding:14px 16px;display:flex;align-items:center;just
 .hero{padding:26px 18px 18px;text-align:center}
 .hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ff2d55}
 .hero p{color:#b5b5c0;margin-top:10px;font-size:14px;line-height:1.5}
-.card{background:linear-gradient(180deg,#1e1e2e,#17171f);border:1px solid #2e2e40;border-radius:20px;padding:20px;margin:0 16px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card{background:linear-gradient(180deg,#1e1e2e,#17171f);border:1px solid #2e2e40;border-radius:20px;padding:20px;margin:0 16px 16px}
 .card h2{font-size:19px}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a3a4d;background:#0d0d14;color:#fff;font-size:16px;margin-top:12px;text-transform:uppercase;outline:none}
-input:focus{border-color:#ff2d55;box-shadow:0 0 0 2px rgba(255,45,85,.3)}
-button{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px;transition:.15s}
+input:focus{border-color:#ff2d55}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
 button:active{transform:scale(.97)}
-.btn-canjear{background:linear-gradient(180deg,#ff2d55,#d81b3a);color:#fff;box-shadow:0 4px 0 #8a0f24,0 8px 18px rgba(255,45,85,.35)}
-.btn-desbloquear{background:linear-gradient(180deg,#00d084,#00a65c);color:#fff;box-shadow:0 4px 0 #006e3d,0 8px 18px rgba(0,200,100,.3)}
-.btn-copiar{background:#2f2f44;color:#fff;border:1px solid #4a4a60;box-shadow:0 3px 0 #1c1c28;display:none}
-.btn-oficial{display:none;background:linear-gradient(180deg,#ff2d55,#e01e44);color:#fff;text-decoration:none;padding:14px;border-radius:12px;text-align:center;font-weight:800;margin-top:10px;box-shadow:0 4px 0 #8a0f24}
+.btn-canjear{background:linear-gradient(180deg,#ff2d55,#d81b3a);color:#fff;box-shadow:0 4px 0 #8a0f24}
+.btn-canjear:disabled{opacity:.5}
+.btn-desbloquear{background:linear-gradient(180deg,#00d084,#00a65c);color:#fff;box-shadow:0 4px 0 #006e3d;display:none}
+.btn-copiar{background:#2f2f44;color:#fff;border:1px solid #4a4a60;display:none}
+.btn-oficial{display:none;background:linear-gradient(180deg,#ff2d55,#e01e44);color:#fff;text-decoration:none;padding:14px;border-radius:12px;text-align:center;font-weight:800;margin-top:10px}
 .code-box{background:#0b0b10;border:2px dashed #5a5a6d;padding:18px;border-radius:12px;margin:14px 0;font-size:19px;font-weight:900;text-align:center;min-height:58px;display:flex;align-items:center;justify-content:center;word-break:break-all}
 #menuCodigo{display:none}
 #msg{font-size:13px;margin-top:10px;text-align:center;display:none;font-weight:700}
@@ -32,7 +33,7 @@ button:active{transform:scale(.97)}
 .anuncio{background:#1a1a26;border-left:4px solid #ff2d55;padding:13px;border-radius:12px;margin-bottom:10px}
 .anuncio p{color:#b5b5c0;font-size:13px;margin-top:4px;line-height:1.5}.fecha{font-size:11px;color:#777;margin-top:5px}
 .tienda{background:#1a1a26;border-radius:20px;padding:18px;margin:0 16px 16px;text-align:center;border:1px solid #2a2a3a}
-footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:18px;color:#777;font-size:12px}
 #tiendaPage{display:none;padding:0 16px 90px}
 .tienda-top{display:flex;align-items:center;gap:10px;padding:14px 0}
 .btn-volver{background:#2f2f44;color:#fff;width:auto;padding:10px 14px;margin:0}
@@ -42,17 +43,18 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 .sorteo span{font-size:22px;background:#ffe600;color:#000;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
 .packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pack{background:#15151f;border:1px solid #2e2e40;border-radius:16px;padding:16px;text-align:left;cursor:pointer}
-.pack.sel{border:2px solid #ff2d55;background:#22121a;box-shadow:0 0 0 2px rgba(255,45,85,.3)}
-.pack b{font-size:28px;line-height:1}.pack small{color:#999;font-size:13px}
+.pack.sel{border:2px solid #ff2d55;background:#22121a}
+.pack b{font-size:28px}.pack small{color:#999;font-size:13px}
 .pack .precio{color:#8ecbff;font-weight:900;text-align:right;margin-top:10px;font-size:16px}
 .barra{position:fixed;bottom:0;left:0;right:0;background:#0d0d14;border-top:1px solid #222;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .barra p{font-size:14px;color:#aaa}
 .btn-continuar{width:auto;padding:14px 22px;background:#333;color:#888;margin:0}
-.btn-continuar.on{background:#ff2d55;color:#fff;box-shadow:0 4px 0 #8a0f24}
+.btn-continuar.on{background:#ff2d55;color:#fff}
 #chatPage{display:none;position:fixed;inset:0;background:#0b141a;flex-direction:column;z-index:50}
 .chat-header{background:#202c33;padding:12px 14px;display:flex;align-items:center;gap:10px}
 .chat-header .avatar{width:40px;height:40px;border-radius:50%;background:#ffe600;display:flex;align-items:center;justify-content:center;font-size:20px}
 .chat-header b{font-size:16px}.chat-header small{color:#aebac1;font-size:12px}
+.punto-online{width:9px;height:9px;background:#25D366;border-radius:50%;display:inline-block}
 .btn-chat-volver{background:#2a3942;color:#fff;width:auto;padding:8px 12px;margin:0}
 .btn-grupo{background:#25D366;color:#fff;width:auto;padding:8px 12px;margin:0;font-size:12px}
 .chat-mensajes{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -71,8 +73,8 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 
 <div id="mainPage">
 <header><div class="logo"><div class="cubo"></div>SENSI <span>TX</span></div></header>
-<div class="hero"><h1>Códigos Gratis<br><span>Para la Comunidad</span></h1><p>Escribe el código de esta semana para desbloquear tu premio.</p></div>
-<div class="card"><h2>🔑 Canjear Código</h2><input id="inputCodigo" placeholder="ESCRIBE TU CÓDIGO"><button class="btn-canjear" onclick="canjear()">CANJEAR</button><p id="msg"></p><div id="menuCodigo"><div class="code-box" id="codigo">•••• - ••••</div><button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button><button class="btn-copiar" id="btnCopiar" onclick="copiar()">📋 COPIAR CÓDIGO</button><a class="btn-oficial" id="btnOficial" href="https://www.roblox.com/redeem" target="_blank">PÁGINA OFICIAL DE CANJE ↗</a></div></div>
+<div class="hero"><h1>Códigos Gratis<br><span>Para la Comunidad</span></h1><p>Escribe el código de esta semana para desbloquear tu premio. Cada código solo se puede usar 1 vez.</p></div>
+<div class="card"><h2>🔑 Canjear Código</h2><input id="inputCodigo" placeholder="ESCRIBE TU CÓDIGO"><button class="btn-canjear" id="btnCanjear" onclick="canjear()">CANJEAR</button><p id="msg"></p><div id="menuCodigo"><div class="code-box" id="codigo">•••• - ••••</div><button class="btn-desbloquear" id="btnRevelar" onclick="revelar()">DESBLOQUEAR CÓDIGO</button><button class="btn-copiar" id="btnCopiar" onclick="copiar()">📋 COPIAR CÓDIGO</button><a class="btn-oficial" id="btnOficial" href="https://www.roblox.com/redeem" target="_blank">PÁGINA OFICIAL DE CANJE ↗</a></div></div>
 <div class="section"><h3>📢 Anuncios del Juego</h3><div class="anuncio"><b>🔥 NUEVO CÓDIGO CADA SEMANA</b><p>Estamos subiendo códigos nuevos cada semana. Pendiente a la comunidad.</p><div class="fecha">Hoy • Sensi Tx</div></div><div class="anuncio"><b>🎮 TORNEO DE LA COMUNIDAD</b><p>Pronto abrimos torneo con premios.</p><div class="fecha">Próximamente • Sensi Tx</div></div><div class="anuncio"><b>⚠️ CANJEA SOLO EN LA PÁGINA OFICIAL</b><p>Nunca pongas tu contraseña de Roblox en ninguna página.</p><div class="fecha">Importante • Sensi Tx</div></div></div>
 <div class="tienda"><h3>🛒 Tiendita Sensi Tx</h3><button style="background:#2f2f44;color:#fff;border:1px solid #4a4a60" onclick="abrirTienda()">ENTRAR A LA TIENDITA</button></div>
 <footer>Sensi Tx © 2026<br>Esta página no es oficial de Roblox.</footer>
@@ -90,7 +92,7 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
   <div class="chat-header">
     <button class="btn-chat-volver" onclick="cerrarChat()">←</button>
     <div class="avatar">🪙</div>
-    <div style="flex:1"><b>LLUVIA DE ROBUX - Sorteo</b><br><small>Chat de la comunidad</small></div>
+    <div style="flex:1"><b>LLUVIA DE ROBUX - Sorteo</b><br><small><span class="punto-online"></span> <span id="onlineCount">Conectando...</span></small></div>
     <button class="btn-grupo" onclick="irGrupoWhatsApp()">Grupo WhatsApp</button>
   </div>
   <div class="chat-mensajes" id="chatMensajes"></div>
@@ -101,29 +103,11 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
 </div>
 
 <script>
-  const CODIGOS_VALIDOS = ["TxV1", "TxV2"];
   const PREMIO_POR_CODIGO = { "TxV1": "AYVP5-JA89U-N7FTY", "TxV2": "3HUM7-SD4BD-WPX6W" };
   let codigoActual = "", codigoCanjeado = "";
-  function mostrarMsg(texto, esOk){ let m=document.getElementById("msg"); m.style.display="block"; m.innerText=texto; m.className=esOk?"ok":"err"; }
-  function canjear(){
-    let code=document.getElementById("inputCodigo").value.trim();
-    if(!code){ mostrarMsg("Escribe un código primero", false); return; }
-    let codeUpper=code.toUpperCase();
-    let encontrado=CODIGOS_VALIDOS.find(c=>c.toUpperCase()===codeUpper);
-    if(!encontrado){ mostrarMsg("❌ Código incorrecto", false); return; }
-    let usados=JSON.parse(localStorage.getItem("sensi_usados")||"[]");
-    if(usados.includes(encontrado)){ mostrarMsg("⚠️ Este código ya ha sido ocupado", false); document.getElementById("menuCodigo").style.display="none"; return; }
-    usados.push(encontrado); localStorage.setItem("sensi_usados", JSON.stringify(usados));
-    codigoCanjeado=encontrado; mostrarMsg("✅ Código válido. ¡Ya puedes desbloquear tu premio!", true);
-    document.getElementById("menuCodigo").style.display="block";
-    document.getElementById("codigo").innerText="•••• - ••••";
-    document.getElementById("btnRevelar").style.display="block";
-    document.getElementById("btnCopiar").style.display="none";
-    document.getElementById("btnOficial").style.display="none";
-  }
+  function mostrarMsg(t, ok){ let m=document.getElementById("msg"); m.style.display="block"; m.innerText=t; m.className=ok?"ok":"err"; }
   function revelar(){ codigoActual=PREMIO_POR_CODIGO[codigoCanjeado]||"SIN-STOCK"; document.getElementById("codigo").innerText=codigoActual; document.getElementById("btnRevelar").style.display="none"; document.getElementById("btnCopiar").style.display="block"; document.getElementById("btnOficial").style.display="block"; }
   function copiar(){ navigator.clipboard.writeText(codigoActual); }
-
   const PACKS=[{robux:10,precio:"COP 1.188"},{robux:20,precio:"COP 1.730"},{robux:30,precio:"COP 2.254"},{robux:40,precio:"COP 2.770"},{robux:50,precio:"COP 2.898"},{robux:100,precio:"COP 4.799"},{robux:150,precio:"COP 6.870"},{robux:200,precio:"COP 8.632"}];
   let packElegido=null;
   function abrirTienda(){ document.getElementById("mainPage").style.display="none"; document.getElementById("tiendaPage").style.display="block"; window.scrollTo(0,0); }
@@ -132,43 +116,132 @@ footer{text-align:center;padding:18px;color:#777;font-size:12px;line-height:1.6}
   function elegirPack(i){ packElegido=PACKS[i]; document.querySelectorAll(".pack").forEach(el=>el.classList.remove("sel")); document.getElementById("pack"+i).classList.add("sel"); document.getElementById("txtPack").innerHTML=`<b style="color:#fff">${packElegido.robux} Robux</b> - ${packElegido.precio}`; document.getElementById("btnCont").classList.add("on"); }
   function continuar(){ if(!packElegido) return; const texto=`Hola buenas deseo comprar el pack de ${packElegido.robux} Robux por ${packElegido.precio}`; window.open("https://wa.me/573226960384?text="+encodeURIComponent(texto), "_blank"); }
   pintarPacks();
-
+  function irGrupoWhatsApp(){ window.open("https://chat.whatsapp.com/LtNXj5FthkC61Samr10Boa?s=cl&p=a&iam=2", "_blank"); }
+  function cerrarChat(){ document.getElementById("chatPage").style.display="none"; document.getElementById("tiendaPage").style.display="block"; }
   let miNombre = localStorage.getItem("sensi_nombre") || "";
   function abrirChat(){
     document.getElementById("tiendaPage").style.display="none";
     document.getElementById("chatPage").style.display="flex";
     if(!miNombre){ miNombre = prompt("¿Cómo te llamas en el chat?") || "Invitado"; localStorage.setItem("sensi_nombre", miNombre); }
     document.getElementById("chatTexto").value = "¡Yo participo!";
-    pintarChat();
+    window.iniciarFirebase && window.iniciarFirebase();
   }
-  function cerrarChat(){ document.getElementById("chatPage").style.display="none"; document.getElementById("tiendaPage").style.display="block"; }
-  function irGrupoWhatsApp(){ window.open("https://chat.whatsapp.com/LtNXj5FthkC61Samr10Boa?s=cl&p=a&iam=2", "_blank"); }
-  function getMensajes(){ return JSON.parse(localStorage.getItem("sensi_chat") || "[]"); }
-  function pintarChat(){
-    let msgs = getMensajes();
-    let cont = document.getElementById("chatMensajes");
-    if(msgs.length===0){
-      cont.innerHTML = `<div class="aviso-chat">🔒 Los mensajes están cifrados de extremo a extremo<br>¡Bienvenidos al sorteo LLUVIA DE ROBUX! Escribe para participar.</div>
-      <div class="msg-burbuja msg-otros"><span class="nombre">Sensi Tx</span>¡Hey comunidad! ¿Quién quiere ganar Robux? Escriban YO PARTICIPO 👇<span class="hora">Ahora</span></div>`;
-      return;
+  // Esta función la reemplaza Firebase abajo
+  async function canjear(){ if(window.canjearFirebase) return window.canjearFirebase(); }
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, setDoc, deleteDoc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDUCnfFlWHqVAMs27Ij7ASN3MxgLBqCdl4",
+    authDomain: "tx-chat-online.firebaseapp.com",
+    projectId: "tx-chat-online",
+    storageBucket: "tx-chat-online.firebasestorage.app",
+    messagingSenderId: "840037281527",
+    appId: "1:840037281527:web:0b963f132c2e911ae1edf2",
+    measurementId: "G-DZ4SB0RSWQ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  let miId = localStorage.getItem("sensi_uid") || ("u_" + Math.random().toString(36).slice(2,10));
+  localStorage.setItem("sensi_uid", miId);
+  let chatIniciado = false;
+  signInAnonymously(auth).catch(()=>{});
+
+  // 🔒 CÓDIGOS DE 1 SOLO USO GLOBAL - con transacción para que 2 celulares no lo canjeen al mismo tiempo
+  window.canjearFirebase = async function(){
+    let btn = document.getElementById("btnCanjear");
+    let codeInput = document.getElementById("inputCodigo").value.trim();
+    if(!codeInput){ mostrarMsg("Escribe un código primero", false); return; }
+    let codeUpper = codeInput.toUpperCase();
+    // Busca TxV1 / TxV2 sin importar mayúsculas
+    let codigoReal = Object.keys(PREMIO_POR_CODIGO).find(c => c.toUpperCase() === codeUpper);
+    if(!codigoReal){ mostrarMsg("❌ Código incorrecto", false); return; }
+
+    btn.disabled = true; btn.innerText = "VERIFICANDO...";
+    try{
+      let ref = doc(db, "sensi_codigos", codigoReal);
+      let resultado = await runTransaction(db, async (t)=>{
+        let snap = await t.get(ref);
+        if(snap.exists() && snap.data().usado === true){
+          return { yaUsado: true, usadoPor: snap.data().usadoPorNombre || "alguien" };
+        }
+        // Lo marca como usado de una, con el ID de este celular
+        t.set(ref, {
+          codigo: codigoReal,
+          premio: PREMIO_POR_CODIGO[codigoReal],
+          usado: true,
+          usadoPorUid: miId,
+          usadoPorNombre: localStorage.getItem("sensi_nombre") || "Invitado",
+          usadoEn: serverTimestamp()
+        });
+        return { yaUsado: false };
+      });
+
+      if(resultado.yaUsado){
+        mostrarMsg("❌ Este código ya fue usado por " + resultado.usadoPor + ", ya no se puede canjear en otro celular", false);
+        document.getElementById("menuCodigo").style.display = "none";
+      } else {
+        codigoCanjeado = codigoReal;
+        mostrarMsg("✅ Código válido. ¡Eres el único que lo canjeó! Desbloquea tu premio", true);
+        document.getElementById("menuCodigo").style.display = "block";
+        document.getElementById("codigo").innerText = "•••• - ••••";
+        document.getElementById("btnRevelar").style.display = "block";
+        document.getElementById("btnCopiar").style.display = "none";
+        document.getElementById("btnOficial").style.display = "none";
+      }
+    }catch(e){
+      console.log(e);
+      mostrarMsg("⚠️ Error de conexión, revisa que las reglas de sensi_codigos estén publicadas", false);
     }
-    let html = `<div class="aviso-chat">🔒 Chat de la comunidad - Sorteo LLUVIA DE ROBUX</div>`;
-    msgs.forEach(m=>{
-      let clase = m.nombre===miNombre ? "msg-mio" : "msg-otros";
-      html += `<div class="msg-burbuja ${clase}">${clase==="msg-otros" ? `<span class="nombre">${m.nombre}</span>` : ""}${m.texto}<span class="hora">${m.hora}</span></div>`;
+    btn.disabled = false; btn.innerText = "CANJEAR";
+  };
+
+  window.iniciarFirebase = async function(){
+    if(chatIniciado) return; chatIniciado = true;
+    try{ await signInAnonymously(auth); }catch(e){}
+    const q = query(collection(db, "sensi_chat"), orderBy("creado", "asc"), limit(100));
+    onSnapshot(q, (snap)=>{
+      let cont = document.getElementById("chatMensajes");
+      if(snap.empty){
+        cont.innerHTML = `<div class="aviso-chat">🔒 Chat en vivo - Sorteo LLUVIA DE ROBUX<br>Todos ven los mensajes al instante</div><div class="msg-burbuja msg-otros"><span class="nombre">Sensi Tx</span>¡Hey comunidad! ¿Quién quiere ganar Robux? Escriban ¡Yo participo! 👇<span class="hora">Ahora</span></div>`;
+        return;
+      }
+      let html = `<div class="aviso-chat">🔒 Chat en vivo - Sorteo LLUVIA DE ROBUX</div>`;
+      snap.forEach(d=>{
+        let m = d.data();
+        let clase = m.uid === miId ? "msg-mio" : "msg-otros";
+        let hora = m.creado ? new Date(m.creado.seconds*1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : "Ahora";
+        html += `<div class="msg-burbuja ${clase}">${clase==="msg-otros" ? `<span class="nombre">${m.nombre}</span>` : ""}${m.texto}<span class="hora">${hora}</span></div>`;
+      });
+      cont.innerHTML = html;
+      cont.scrollTop = cont.scrollHeight;
     });
-    cont.innerHTML = html;
-    cont.scrollTop = cont.scrollHeight;
-  }
-  function enviarChat(){
+    async function marcarOnline(){
+      let nombre = localStorage.getItem("sensi_nombre") || "Invitado";
+      await setDoc(doc(db, "online_users", miId), { nombre: nombre, ultimo: Date.now() });
+    }
+    marcarOnline();
+    setInterval(marcarOnline, 15000);
+    onSnapshot(collection(db, "online_users"), (snap)=>{
+      let ahora = Date.now(); let count = 0;
+      snap.forEach(d=>{ if(ahora - d.data().ultimo < 30000) count++; });
+      document.getElementById("onlineCount").innerText = count + " en línea";
+    });
+    window.addEventListener("beforeunload", ()=>{ deleteDoc(doc(db, "online_users", miId)); });
+  };
+  window.enviarChat = async function(){
     let inp = document.getElementById("chatTexto");
     let txt = inp.value.trim(); if(!txt) return;
-    let msgs = getMensajes();
-    let hora = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-    msgs.push({nombre: miNombre, texto: txt, hora: hora});
-    localStorage.setItem("sensi_chat", JSON.stringify(msgs));
-    inp.value = ""; pintarChat();
-  }
+    let nombre = localStorage.getItem("sensi_nombre") || "Invitado";
+    inp.value = "";
+    await addDoc(collection(db, "sensi_chat"), { nombre: nombre, texto: txt, uid: miId, creado: serverTimestamp() });
+  };
 </script>
 </body>
 </html>
